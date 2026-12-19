@@ -1,0 +1,453 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uni Konet — Transactions, Earnings &amp; Commission</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="75e6571832d4fe0d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3D3E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCF9FA',
+        'on-primary-container': '#002020',
+        'primary-hover': '#053637',
+        'accent': '#D97706',
+        'on-accent': '#151D1D',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#4D2600',
+        'surface': '#F8FAFC',
+        'on-surface': '#0B1C30',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B1C30',
+        'surface-muted': '#EAF2F2',
+        'on-surface-muted': '#2A3232',
+        'text-secondary': '#404848',
+        'outline': '#8A9292',
+        'outline-variant': '#DCE4E4',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#151D1D',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="bdc6882b199a2ab1===../../css/unikonet.css">/* ==========================================================================
+   Uni Konet — External Stylesheet (Laravel Blade Ready)
+   JOSTUM Campus Marketplace & Searchable Lost & Found Hub
+   ========================================================================== */
+
+:root {
+  --uk-primary: #0F3D3E;
+  --uk-primary-hover: #053637;
+  --uk-primary-container: #CCF9FA;
+  --uk-on-primary-container: #002020;
+  --uk-accent: #D97706;
+  --uk-accent-container: #FFEDE3;
+  --uk-on-accent-container: #4D2600;
+  --uk-surface: #F8FAFC;
+  --uk-surface-card: #FFFFFF;
+  --uk-surface-muted: #EAF2F2;
+  --uk-text-primary: #0B1C30;
+  --uk-text-secondary: #404848;
+  --uk-border: #DCE4E4;
+  --uk-success: #15803D;
+  --uk-success-bg: #DCFCE7;
+  --uk-success-text: #14532D;
+  --uk-error: #DC2626;
+  --uk-error-bg: #FFEDEA;
+  --uk-error-text: #690005;
+}
+
+/* Base & Mobile Readability */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--uk-surface);
+  color: var(--uk-text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+/* Icon Font Helper (Externalized to keep Blade views clean) */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Horizontal Scrollable Filter Strip (Hide scrollbars cleanly on Android) */
+.uk-scroll-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+}
+
+.uk-scroll-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Top Navigation Shell */
+.uk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--uk-surface-card);
+  border-bottom: 1px solid var(--uk-border);
+}
+
+/* Mobile Bottom Navigation Dock */
+.uk-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background-color: var(--uk-surface-card);
+  border-top: 1px solid var(--uk-border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.uk-bottom-nav-item {
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  transition: color 120ms ease-out;
+}
+
+/* Main Content Safe Bottom Padding for Fixed Mobile Nav */
+.uk-main-with-bottom-nav {
+  padding-bottom: 88px;
+}
+
+@media (min-width: 768px) {
+  .uk-main-with-bottom-nav {
+    padding-bottom: 40px;
+  }
+}
+
+/* Card Aspect Ratio Media */
+.uk-card-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--uk-surface-muted);
+  display: block;
+}
+
+.uk-lost-thumb {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  background-color: var(--uk-surface-muted);
+  flex-shrink: 0;
+}
+
+/* Modal Backdrop & Sheet */
+.uk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(11, 28, 48, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .uk-modal-backdrop {
+    align-items: center;
+    padding: 16px;
+  }
+}
+
+.uk-modal-sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--uk-surface-card);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  border: 1px solid var(--uk-border);
+}
+
+@media (min-width: 640px) {
+  .uk-modal-sheet {
+    border-radius: 16px;
+  }
+}
+
+/* Upload Dropzone */
+.uk-dropzone {
+  border: 2px dashed var(--uk-border);
+  border-radius: 12px;
+  background-color: var(--uk-surface);
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.uk-dropzone:hover,
+.uk-dropzone:focus-within {
+  border-color: var(--uk-primary);
+  background-color: var(--uk-surface-muted);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body">
+
+  <!-- Contextual Header -->
+  <header class="uk-topbar">
+    <div class="max-w-4xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../profile/Profile.html" aria-label="Back to Profile" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-muted no-underline">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex flex-col">
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Transactions &amp; Activity</h1>
+          <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Monitor orders, vendor payouts &amp; 2.5% platform fee</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-4xl mx-auto px-page-margin pt-gutter-lg uk-main-with-bottom-nav flex flex-col gap-gutter-lg">
+
+    <!-- Role View Switcher -->
+    <div class="grid grid-cols-3 gap-gutter-xs p-1 rounded bg-surface-muted border border-outline-variant" role="tablist" aria-label="Activity view">
+      <button type="button" data-tx-role="vendor" aria-pressed="true" class="uk-tx-tab min-h-[40px] rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer">
+        <span data-design-text-token="label-sm">Vendor Sales</span>
+      </button>
+      <button type="button" data-tx-role="buyer" aria-pressed="false" class="uk-tx-tab min-h-[40px] rounded text-on-surface-muted hover:bg-surface-card font-label text-label-sm cursor-pointer">
+        <span data-design-text-token="label-sm">My Purchases</span>
+      </button>
+      <button type="button" data-tx-role="owner" aria-pressed="false" class="uk-tx-tab min-h-[40px] rounded text-on-surface-muted hover:bg-surface-card font-label text-label-sm cursor-pointer">
+        <span data-design-text-token="label-sm">App (2.5% Fee)</span>
+      </button>
+    </div>
+
+    <!-- Summary Metrics -->
+    <section class="grid grid-cols-3 gap-gutter-sm" aria-label="Transaction summary">
+      <div class="bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <span id="metric-1-val" class="font-mono text-title-md text-primary tabular-nums" data-design-text-token="title-md">₦42,500</span>
+        <span id="metric-1-lbl" class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Gross Sales</span>
+      </div>
+      <div class="bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <span id="metric-2-val" class="font-mono text-title-md text-on-accent-container tabular-nums" data-design-text-token="title-md">₦1,063</span>
+        <span id="metric-2-lbl" class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">2.5% Platform Fee</span>
+      </div>
+      <div class="bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <span id="metric-3-val" class="font-mono text-title-md text-primary tabular-nums" data-design-text-token="title-md">₦41,437</span>
+        <span id="metric-3-lbl" class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Net Payout</span>
+      </div>
+    </section>
+
+    <!-- Transaction Ledger -->
+    <section class="flex flex-col gap-gutter-sm" aria-labelledby="tx-list-heading">
+      <div class="flex items-center justify-between">
+        <h2 id="tx-list-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recent Activity</h2>
+        <span class="font-mono text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">2.5% auto-split active</span>
+      </div>
+
+      <article class="bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">HP 65W USB-C Laptop Charger</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm text-text-secondary">
+          <span>Paid via Paystack Card • Deliver to North Core</span>
+          <span class="font-mono text-primary tabular-nums">₦14,500</span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm text-text-secondary pt-1 border-t border-outline-variant">
+          <span>App Commission (2.5%): <strong class="font-mono text-on-surface">₦363</strong></span>
+          <span>Vendor Net: <strong class="font-mono text-on-surface">₦14,137</strong></span>
+        </div>
+      </article>
+
+      <article class="bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hot Beef Meat Pie &amp; Puff-Puff Pack</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-accent-container text-on-accent-container font-label text-label-sm" data-design-text-token="label-sm">In Transit</span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm text-text-secondary">
+          <span>Paid via Paystack Bank • Deliver to Library</span>
+          <span class="font-mono text-primary tabular-nums">₦1,500</span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm text-text-secondary pt-1 border-t border-outline-variant">
+          <span>App Commission (2.5%): <strong class="font-mono text-on-surface">₦38</strong></span>
+          <span>Vendor Net: <strong class="font-mono text-on-surface">₦1,462</strong></span>
+        </div>
+      </article>
+
+      <article class="bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Project Spiral Binding &amp; Print</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Completed</span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm text-text-secondary">
+          <span>Paid via Paystack USSD • South Core</span>
+          <span class="font-mono text-primary tabular-nums">₦800</span>
+        </div>
+        <div class="flex items-center justify-between text-body-sm text-text-secondary pt-1 border-t border-outline-variant">
+          <span>App Commission (2.5%): <strong class="font-mono text-on-surface">₦20</strong></span>
+          <span>Vendor Net: <strong class="font-mono text-on-surface">₦780</strong></span>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav aria-label="Mobile bottom navigation" class="uk-bottom-nav md:hidden">
+    <div class="grid grid-cols-4">
+      <a href="../marketplace/Marketplace.html" class="uk-bottom-nav-item text-text-secondary hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Market</span>
+      </a>
+      <a href="../lost-and-found/LostAndFound.html" class="uk-bottom-nav-item text-text-secondary hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">find_in_page</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Lost &amp; Found</span>
+      </a>
+      <a href="../messages/Messages.html" class="uk-bottom-nav-item text-text-secondary hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Messages</span>
+      </a>
+      <a href="../profile/Profile.html" class="uk-bottom-nav-item text-primary" aria-current="page">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const m1v = document.getElementById('metric-1-val');
+      const m1l = document.getElementById('metric-1-lbl');
+      const m2v = document.getElementById('metric-2-val');
+      const m2l = document.getElementById('metric-2-lbl');
+      const m3v = document.getElementById('metric-3-val');
+      const m3l = document.getElementById('metric-3-lbl');
+
+      const views = {
+        vendor: ['₦42,500', 'Gross Sales', '₦1,063', '2.5% Platform Fee', '₦41,437', 'Net Payout'],
+        buyer: ['₦16,800', 'Total Spent', '3', 'Completed Orders', '₦420', 'Platform Fee'],
+        owner: ['₦184,000', 'Campus Volume', '₦4,600', 'Your 2.5% Revenue', '24', 'Paid Orders']
+      };
+
+      document.querySelectorAll('.uk-tx-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const d = views[tab.dataset.txRole];
+          m1v.textContent = d[0]; m1l.textContent = d[1];
+          m2v.textContent = d[2]; m2l.textContent = d[3];
+          m3v.textContent = d[4]; m3l.textContent = d[5];
+          document.querySelectorAll('.uk-tx-tab').forEach(function (t) {
+            const on = t === tab;
+            t.setAttribute('aria-pressed', on ? 'true' : 'false');
+            t.className = on
+              ? 'uk-tx-tab min-h-[40px] rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer'
+              : 'uk-tx-tab min-h-[40px] rounded text-on-surface-muted hover:bg-surface-card font-label text-label-sm cursor-pointer';
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

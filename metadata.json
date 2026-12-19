@@ -1,0 +1,6 @@
+{
+  "name": "Uni Konet",
+  "description": "Verified campus marketplace and searchable Lost & Found hub for JOSTUM students.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

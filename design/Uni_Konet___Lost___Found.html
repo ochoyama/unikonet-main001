@@ -1,0 +1,642 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uni Konet — Searchable Lost &amp; Found Hub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="75e6571832d4fe0d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3D3E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCF9FA',
+        'on-primary-container': '#002020',
+        'primary-hover': '#053637',
+        'accent': '#D97706',
+        'on-accent': '#151D1D',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#4D2600',
+        'surface': '#F8FAFC',
+        'on-surface': '#0B1C30',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B1C30',
+        'surface-muted': '#EAF2F2',
+        'on-surface-muted': '#2A3232',
+        'text-secondary': '#404848',
+        'outline': '#8A9292',
+        'outline-variant': '#DCE4E4',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#151D1D',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="bdc6882b199a2ab1===../../css/unikonet.css">/* ==========================================================================
+   Uni Konet — External Stylesheet (Laravel Blade Ready)
+   JOSTUM Campus Marketplace & Searchable Lost & Found Hub
+   ========================================================================== */
+
+:root {
+  --uk-primary: #0F3D3E;
+  --uk-primary-hover: #053637;
+  --uk-primary-container: #CCF9FA;
+  --uk-on-primary-container: #002020;
+  --uk-accent: #D97706;
+  --uk-accent-container: #FFEDE3;
+  --uk-on-accent-container: #4D2600;
+  --uk-surface: #F8FAFC;
+  --uk-surface-card: #FFFFFF;
+  --uk-surface-muted: #EAF2F2;
+  --uk-text-primary: #0B1C30;
+  --uk-text-secondary: #404848;
+  --uk-border: #DCE4E4;
+  --uk-success: #15803D;
+  --uk-success-bg: #DCFCE7;
+  --uk-success-text: #14532D;
+  --uk-error: #DC2626;
+  --uk-error-bg: #FFEDEA;
+  --uk-error-text: #690005;
+}
+
+/* Base & Mobile Readability */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--uk-surface);
+  color: var(--uk-text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+/* Icon Font Helper (Externalized to keep Blade views clean) */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Horizontal Scrollable Filter Strip (Hide scrollbars cleanly on Android) */
+.uk-scroll-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+}
+
+.uk-scroll-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Top Navigation Shell */
+.uk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--uk-surface-card);
+  border-bottom: 1px solid var(--uk-border);
+}
+
+/* Mobile Bottom Navigation Dock */
+.uk-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background-color: var(--uk-surface-card);
+  border-top: 1px solid var(--uk-border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.uk-bottom-nav-item {
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  transition: color 120ms ease-out;
+}
+
+/* Main Content Safe Bottom Padding for Fixed Mobile Nav */
+.uk-main-with-bottom-nav {
+  padding-bottom: 88px;
+}
+
+@media (min-width: 768px) {
+  .uk-main-with-bottom-nav {
+    padding-bottom: 40px;
+  }
+}
+
+/* Card Aspect Ratio Media */
+.uk-card-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--uk-surface-muted);
+  display: block;
+}
+
+.uk-lost-thumb {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  background-color: var(--uk-surface-muted);
+  flex-shrink: 0;
+}
+
+/* Modal Backdrop & Sheet */
+.uk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(11, 28, 48, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .uk-modal-backdrop {
+    align-items: center;
+    padding: 16px;
+  }
+}
+
+.uk-modal-sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--uk-surface-card);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  border: 1px solid var(--uk-border);
+}
+
+@media (min-width: 640px) {
+  .uk-modal-sheet {
+    border-radius: 16px;
+  }
+}
+
+/* Upload Dropzone */
+.uk-dropzone {
+  border: 2px dashed var(--uk-border);
+  border-radius: 12px;
+  background-color: var(--uk-surface);
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.uk-dropzone:hover,
+.uk-dropzone:focus-within {
+  border-color: var(--uk-primary);
+  background-color: var(--uk-surface-muted);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body">
+
+  <!-- Top Navigation Bar (Shared Shell) -->
+  <header class="uk-topbar">
+    <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <a href="../marketplace/Marketplace.html" class="flex items-center gap-gutter-sm text-on-surface no-underline">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary shrink-0" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5.5 4.5V13C5.5 16.5899 8.41015 19.5 12 19.5C15.5899 19.5 18.5 16.5899 18.5 13V4.5" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"></path>
+              <circle cx="18.5" cy="5.5" r="2.25" fill="#D97706"></circle>
+            </svg>
+          </span>
+          <div class="flex items-center gap-gutter-xs">
+            <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Uni Konet</span>
+            <span data-component-id="badge-verified" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container">
+              <span class="material-symbols-outlined text-[12px]" aria-hidden="true">verified</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Verified Campus</span>
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Quick Links -->
+        <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="../marketplace/Marketplace.html" class="font-label text-label-lg text-text-secondary hover:text-primary pb-1" data-design-text-token="label-lg">Marketplace</a>
+          <a href="LostAndFound.html" class="font-label text-label-lg text-primary border-b-2 border-primary pb-1" aria-current="page" data-design-text-token="label-lg">Lost &amp; Found</a>
+          <a href="../post-item/PostItem.html" class="font-label text-label-lg text-text-secondary hover:text-primary pb-1" data-design-text-token="label-lg">Post / Report</a>
+          <a href="../profile/Profile.html" class="font-label text-label-lg text-text-secondary hover:text-primary pb-1" data-design-text-token="label-lg">My Profile</a>
+        </nav>
+      </div>
+
+      <!-- Search Bar -->
+      <div class="flex items-center gap-gutter-sm">
+        <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex-1 flex flex-col">
+          <span class="sr-only font-label text-label-lg" data-design-text-token="label-lg">Search lost or found items</span>
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-text-secondary text-[20px] pointer-events-none" aria-hidden="true">search</span>
+            <input id="lf-search" type="search" placeholder="Search ID card, ATM card, keys, Library..." class="w-full min-h-[44px] pl-10 pr-gutter-md py-gutter-sm rounded-full border border-outline-variant bg-surface text-on-surface placeholder:text-text-secondary font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+        </label>
+        <a href="../post-item/PostItem.html" aria-label="Report lost or found item" class="inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded-full bg-primary text-on-primary hover:bg-primary-hover transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">campaign</span>
+          <span class="hidden sm:inline ml-1 font-label text-label-lg" data-design-text-token="label-lg">Report</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto px-page-margin pt-gutter-lg uk-main-with-bottom-nav flex flex-col gap-gutter-lg">
+
+    <!-- Header & Status Toggle -->
+    <section class="flex flex-col gap-gutter-md" aria-labelledby="lf-heading">
+      <div class="flex items-baseline justify-between gap-gutter-sm">
+        <div>
+          <h1 id="lf-heading" class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Lost &amp; Found Hub</h1>
+          <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Verified campus sightings &amp; recovery desk</p>
+        </div>
+        <span id="lf-count" class="font-mono text-mono-md text-text-secondary tabular-nums" data-design-text-token="mono-md">4 reports</span>
+      </div>
+
+      <!-- Status Toggle ("All", "Lost Items", "Found Items") -->
+      <div class="grid grid-cols-3 gap-gutter-xs p-1 rounded bg-surface-muted border border-outline-variant" role="tablist" aria-label="Item status filter">
+        <button type="button" data-status="all" aria-pressed="true" class="uk-status-tab min-h-[40px] rounded bg-primary text-on-primary font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">All</span>
+        </button>
+        <button type="button" data-status="lost" aria-pressed="false" class="uk-status-tab min-h-[40px] rounded text-on-surface-muted hover:bg-surface-card font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Lost Items</span>
+        </button>
+        <button type="button" data-status="found" aria-pressed="false" class="uk-status-tab min-h-[40px] rounded text-on-surface-muted hover:bg-surface-card font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Found Items</span>
+        </button>
+      </div>
+
+      <!-- Category & Campus Location Filters -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Category</span>
+          <select id="lf-category" class="w-full min-h-[44px] px-gutter-md rounded border border-outline-variant bg-surface-card text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="all">All Categories</option>
+            <option value="id-card">ID Card</option>
+            <option value="atm-card">ATM / Bank Card</option>
+            <option value="keys">Keys</option>
+            <option value="electronics">Electronics / Gadgets</option>
+            <option value="documents">Documents / Books</option>
+            <option value="bags">Bags / Other</option>
+          </select>
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Campus Location</span>
+          <select id="lf-location" class="w-full min-h-[44px] px-gutter-md rounded border border-outline-variant bg-surface-card text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value="all">All Campus Areas</option>
+            <option value="North Core">North Core</option>
+            <option value="South Core">South Core</option>
+            <option value="Hostels">Hostels</option>
+            <option value="Library">Library</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <!-- Lost & Found Item Feed -->
+    <section aria-label="Lost and found reports">
+      <div id="lf-list" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+
+        <!-- Item 1: FOUND ID Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="found" data-cat="id-card" data-loc="Library" data-title="JOSTUM Student ID Card (M. Terkura)" class="uk-lf-card bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <div class="flex gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-Crh9jjB9W8-ehuudLjEuCD30Ikl5Gov-TdoxypUl4Pa_-NWvroujE7OxLs2OaYgIpzERA6pWgQ3QWRHNlJVkMfaSXx3B5tb3V22UJsrJPX0B3bpdf7_LthsC4t0lqkNVV3Bx0xkMY9jgdZP2Iyz7z7yWIuUGdjYVE9PnBEhKl-Wl1dWyJzBhkdBoXLoqAHugscFSMOQadX7WIEiV4P4KB_nvdpFb1ar9TSuK4bx3Uw0-OrsS" alt="Laminated university student ID card with teal lanyard" class="uk-lost-thumb rounded" data-stitch-original-src="546eee79873cba58===../../images/lost_id_card.jpg">
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-component-id="badge-found" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">FOUND</span>
+                </span>
+                <span class="font-mono text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">Today, 10:15 AM</span>
+              </div>
+              <h2 class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">JOSTUM Student ID Card (M. Terkura)</h2>
+              <p class="font-body text-body-sm text-text-secondary flex items-center gap-1" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                <span>Library • Reading Room 2</span>
+              </p>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <a href="../vendor-storefront/VendorStorefront.html" class="inline-flex items-center gap-gutter-xs text-on-surface hover:text-primary no-underline min-h-[36px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA3BUJugvoWVADwmq9I650vz8alB9U4AyghP3nt7Ewy0ZfmgTgt337n2pAG0P1R7LxRlV55IsjBkcaeI1TWgUklHM6cQcSgVEG23euxCmg0g9yk64KzyRrp2imQ1ptz6NfadVGF0l8YUi7jkhU4Eze2CiN3TTKRaeei021VRwnJAHG5ekQlU5d-wV9b_rMhKeNNQoG2QmffhExyMeOJQCKku8VsP8t_xWEdm3upxsyz_OYwqSGm04W" alt="M. Terkura profile" class="w-7 h-7 rounded-full object-cover border border-outline-variant" data-stitch-original-src="874a371703843a2e===../../images/avatar_student.jpg">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm leading-tight" data-design-text-token="label-sm">Security Desk</span>
+                <span class="font-body text-body-sm text-primary leading-tight" data-design-text-token="body-sm">View profile</span>
+              </div>
+            </a>
+            <button type="button" class="uk-claim-btn inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+              <span data-design-text-token="label-lg">Claim Item</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Item 2: LOST Keys -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="lost" data-cat="keys" data-loc="Hostels" data-title="3 Hostel Room Keys on Teal Lanyard" class="uk-lf-card bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <div class="flex gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzX9Pdl8pytzA32MxNlGvjiEErt2gblezJJpXRwxjNwATecOJZDtJsBIJF_FDnUXqbuEaMHORUepYpWzOrsge_Ya5XuXxzPU_whno5gDxoSowsEN992JEZi0Sm_jOSX8ZjqmgeSGggxzf8spQmgp7iTga0cnfhBKWArkLKP8ewUA3tvwOmI5hkOEMPVVSB57OPEltB99R3ITiLRNxUMY-Qs1N-K7auaw914NH6BOGmOSgk" alt="Three silver room keys on a woven lanyard keychain" class="uk-lost-thumb rounded" data-stitch-original-src="608969e0052131cc===../../images/lost_keys.jpg">
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-component-id="badge-lost" data-component-type="badge" data-component-variant="error" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">LOST</span>
+                </span>
+                <span class="font-mono text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">Dec 10, 4:40 PM</span>
+              </div>
+              <h2 class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">3 Hostel Room Keys on Teal Lanyard</h2>
+              <p class="font-body text-body-sm text-text-secondary flex items-center gap-1" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                <span>Hostels • New Male Hostel Walkway</span>
+              </p>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <a href="../vendor-storefront/VendorStorefront.html" class="inline-flex items-center gap-gutter-xs text-on-surface hover:text-primary no-underline min-h-[36px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA3BUJugvoWVADwmq9I650vz8alB9U4AyghP3nt7Ewy0ZfmgTgt337n2pAG0P1R7LxRlV55IsjBkcaeI1TWgUklHM6cQcSgVEG23euxCmg0g9yk64KzyRrp2imQ1ptz6NfadVGF0l8YUi7jkhU4Eze2CiN3TTKRaeei021VRwnJAHG5ekQlU5d-wV9b_rMhKeNNQoG2QmffhExyMeOJQCKku8VsP8t_xWEdm3upxsyz_OYwqSGm04W" alt="I. Dooshima profile" class="w-7 h-7 rounded-full object-cover border border-outline-variant" data-stitch-original-src="874a371703843a2e===../../images/avatar_student.jpg">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm leading-tight" data-design-text-token="label-sm">I. Dooshima</span>
+                <span class="font-body text-body-sm text-primary leading-tight" data-design-text-token="body-sm">View profile</span>
+              </div>
+            </a>
+            <button type="button" class="uk-claim-btn inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded bg-surface-card text-primary border border-outline-variant hover:bg-surface-muted font-label text-label-lg cursor-pointer">
+              <span data-design-text-token="label-lg">Report Sighting</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Item 3: FOUND Power Bank -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="found" data-cat="electronics" data-loc="North Core" data-title="Oraimo 20,000mAh Black Power Bank" class="uk-lf-card bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <div class="flex gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDZ7iVE6BtG8MOYPtwfT6srzWCkc1ksJ59zaX97wyqxBsCFOEOlt5jgBj8oCB4XXZ9kJKi7IAkr5rOFLL55_S5Jj4Cxl_6f2NApGy84Gkz7WRqtZKaKdB0xaWSGkyHg32YdgFXeavX4IE7Qfjqdt8ZWjXDNHgmk3NKFPZ5-niOemRmd_WIxIvEQjfyBHDB0MiflqrY-hdoFz7MB4wJjE9XxU387SPikPsmQTNlJBUu7YnDdzREzHcsX" alt="Matte black portable power bank on a wooden lecture desk" class="uk-lost-thumb rounded" data-stitch-original-src="4d28333b68284712===../../images/lost_powerbank.jpg">
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-component-id="badge-found" data-component-type="badge" data-component-variant="success" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">FOUND</span>
+                </span>
+                <span class="font-mono text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">Dec 10, 1:20 PM</span>
+              </div>
+              <h2 class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">Oraimo 20,000mAh Black Power Bank</h2>
+              <p class="font-body text-body-sm text-text-secondary flex items-center gap-1" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                <span>North Core • Engineering LT 1</span>
+              </p>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <a href="../vendor-storefront/VendorStorefront.html" class="inline-flex items-center gap-gutter-xs text-on-surface hover:text-primary no-underline min-h-[36px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA3BUJugvoWVADwmq9I650vz8alB9U4AyghP3nt7Ewy0ZfmgTgt337n2pAG0P1R7LxRlV55IsjBkcaeI1TWgUklHM6cQcSgVEG23euxCmg0g9yk64KzyRrp2imQ1ptz6NfadVGF0l8YUi7jkhU4Eze2CiN3TTKRaeei021VRwnJAHG5ekQlU5d-wV9b_rMhKeNNQoG2QmffhExyMeOJQCKku8VsP8t_xWEdm3upxsyz_OYwqSGm04W" alt="Class Rep 400L profile" class="w-7 h-7 rounded-full object-cover border border-outline-variant" data-stitch-original-src="874a371703843a2e===../../images/avatar_student.jpg">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm leading-tight" data-design-text-token="label-sm">Class Rep (400L)</span>
+                <span class="font-body text-body-sm text-primary leading-tight" data-design-text-token="body-sm">View profile</span>
+              </div>
+            </a>
+            <button type="button" class="uk-claim-btn inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+              <span data-design-text-token="label-lg">Claim Item</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Item 4: LOST ATM Card -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-status="lost" data-cat="atm-card" data-loc="South Core" data-title="Access Bank Verve Card (S. Ogbole)" class="uk-lf-card bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md">
+          <div class="flex gap-gutter-md">
+            <div class="uk-lost-thumb rounded bg-surface-muted flex items-center justify-center border border-outline-variant">
+              <span class="material-symbols-outlined text-[32px] text-primary" aria-hidden="true">credit_card</span>
+            </div>
+            <div class="flex-1 flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <span data-component-id="badge-lost" data-component-type="badge" data-component-variant="error" class="inline-flex items-center px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container">
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">LOST</span>
+                </span>
+                <span class="font-mono text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">Dec 09, 6:05 PM</span>
+              </div>
+              <h2 class="font-title text-title-md text-on-surface text-balance" data-design-text-token="title-md">Access Bank Verve Card (S. Ogbole)</h2>
+              <p class="font-body text-body-sm text-text-secondary flex items-center gap-1" data-design-text-token="body-sm">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+                <span>South Core • Zenith ATM Stand</span>
+              </p>
+            </div>
+          </div>
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-outline-variant">
+            <a href="../profile/Profile.html" class="inline-flex items-center gap-gutter-xs text-on-surface hover:text-primary no-underline min-h-[36px]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA3BUJugvoWVADwmq9I650vz8alB9U4AyghP3nt7Ewy0ZfmgTgt337n2pAG0P1R7LxRlV55IsjBkcaeI1TWgUklHM6cQcSgVEG23euxCmg0g9yk64KzyRrp2imQ1ptz6NfadVGF0l8YUi7jkhU4Eze2CiN3TTKRaeei021VRwnJAHG5ekQlU5d-wV9b_rMhKeNNQoG2QmffhExyMeOJQCKku8VsP8t_xWEdm3upxsyz_OYwqSGm04W" alt="S. Ogbole profile" class="w-7 h-7 rounded-full object-cover border border-outline-variant" data-stitch-original-src="874a371703843a2e===../../images/avatar_student.jpg">
+              <div class="flex flex-col">
+                <span class="font-label text-label-sm leading-tight" data-design-text-token="label-sm">S. Ogbole</span>
+                <span class="font-body text-body-sm text-primary leading-tight" data-design-text-token="body-sm">View profile</span>
+              </div>
+            </a>
+            <button type="button" class="uk-claim-btn inline-flex items-center justify-center min-h-[44px] px-gutter-md rounded bg-surface-card text-primary border border-outline-variant hover:bg-surface-muted font-label text-label-lg cursor-pointer">
+              <span data-design-text-token="label-lg">Report Sighting</span>
+            </button>
+          </footer>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- Claim / Sighting Confirmation Modal -->
+  <div id="claim-modal" class="uk-modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="claim-modal-title">
+    <div class="uk-modal-sheet p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 id="claim-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Verify &amp; Contact</h2>
+        <button id="close-claim-btn" type="button" aria-label="Close modal" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline-variant text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <p id="claim-item-name" class="font-title text-title-md text-primary" data-design-text-token="title-md">Item</p>
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Identifying detail or sighting note</span>
+        <textarea rows="3" placeholder="Describe a unique mark, matric number, or where you saw it..." class="w-full p-gutter-md rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary"></textarea>
+      </label>
+      <button id="send-claim-btn" type="button" class="w-full min-h-[44px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+        <span data-design-text-token="label-lg">Send Verified Message</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation (Shared Shell) -->
+  <nav aria-label="Mobile bottom navigation" class="uk-bottom-nav md:hidden">
+    <div class="grid grid-cols-4">
+      <a href="../marketplace/Marketplace.html" class="uk-bottom-nav-item text-text-secondary hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Market</span>
+      </a>
+      <a href="LostAndFound.html" class="uk-bottom-nav-item text-primary" aria-current="page">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">find_in_page</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Lost &amp; Found</span>
+      </a>
+      <a href="../post-item/PostItem.html" class="uk-bottom-nav-item text-text-secondary hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_box</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Post</span>
+      </a>
+      <a href="../profile/Profile.html" class="uk-bottom-nav-item text-text-secondary hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const searchEl = document.getElementById('lf-search');
+      const catEl = document.getElementById('lf-category');
+      const locEl = document.getElementById('lf-location');
+      const tabs = document.querySelectorAll('.uk-status-tab');
+      const cards = document.querySelectorAll('.uk-lf-card');
+      const countEl = document.getElementById('lf-count');
+      let activeStatus = 'all';
+
+      function applyFilters() {
+        const q = (searchEl.value || '').trim().toLowerCase();
+        const cat = catEl.value;
+        const loc = locEl.value;
+        let visible = 0;
+
+        cards.forEach(function (card) {
+          const matchStatus = activeStatus === 'all' || card.dataset.status === activeStatus;
+          const matchCat = cat === 'all' || card.dataset.cat === cat;
+          const matchLoc = loc === 'all' || card.dataset.loc === loc;
+          const matchSearch = !q || (card.dataset.title + ' ' + card.dataset.loc).toLowerCase().includes(q);
+          if (matchStatus && matchCat && matchLoc && matchSearch) {
+            card.hidden = false;
+            visible++;
+          } else {
+            card.hidden = true;
+          }
+        });
+        countEl.textContent = visible + (visible === 1 ? ' report' : ' reports');
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          activeStatus = tab.dataset.status;
+          tabs.forEach(function (t) {
+            const on = t === tab;
+            t.setAttribute('aria-pressed', on ? 'true' : 'false');
+            t.className = on
+              ? 'uk-status-tab min-h-[40px] rounded bg-primary text-on-primary font-label text-label-lg cursor-pointer'
+              : 'uk-status-tab min-h-[40px] rounded text-on-surface-muted hover:bg-surface-card font-label text-label-lg cursor-pointer';
+          });
+          applyFilters();
+        });
+      });
+
+      searchEl.addEventListener('input', applyFilters);
+      catEl.addEventListener('change', applyFilters);
+      locEl.addEventListener('change', applyFilters);
+
+      const modal = document.getElementById('claim-modal');
+      const closeBtn = document.getElementById('close-claim-btn');
+      const sendBtn = document.getElementById('send-claim-btn');
+      document.querySelectorAll('.uk-claim-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const card = btn.closest('.uk-lf-card');
+          document.getElementById('claim-item-name').textContent = card.dataset.title;
+          modal.hidden = false;
+        });
+      });
+      closeBtn.addEventListener('click', function () { modal.hidden = true; });
+      sendBtn.addEventListener('click', function () { modal.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

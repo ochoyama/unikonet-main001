@@ -1,0 +1,614 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uni Konet — My Cart &amp; Paystack Checkout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="75e6571832d4fe0d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3D3E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCF9FA',
+        'on-primary-container': '#002020',
+        'primary-hover': '#053637',
+        'accent': '#D97706',
+        'on-accent': '#151D1D',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#4D2600',
+        'surface': '#F8FAFC',
+        'on-surface': '#0B1C30',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B1C30',
+        'surface-muted': '#EAF2F2',
+        'on-surface-muted': '#2A3232',
+        'text-secondary': '#404848',
+        'outline': '#8A9292',
+        'outline-variant': '#DCE4E4',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#151D1D',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="bdc6882b199a2ab1===../../css/unikonet.css">/* ==========================================================================
+   Uni Konet — External Stylesheet (Laravel Blade Ready)
+   JOSTUM Campus Marketplace & Searchable Lost & Found Hub
+   ========================================================================== */
+
+:root {
+  --uk-primary: #0F3D3E;
+  --uk-primary-hover: #053637;
+  --uk-primary-container: #CCF9FA;
+  --uk-on-primary-container: #002020;
+  --uk-accent: #D97706;
+  --uk-accent-container: #FFEDE3;
+  --uk-on-accent-container: #4D2600;
+  --uk-surface: #F8FAFC;
+  --uk-surface-card: #FFFFFF;
+  --uk-surface-muted: #EAF2F2;
+  --uk-text-primary: #0B1C30;
+  --uk-text-secondary: #404848;
+  --uk-border: #DCE4E4;
+  --uk-success: #15803D;
+  --uk-success-bg: #DCFCE7;
+  --uk-success-text: #14532D;
+  --uk-error: #DC2626;
+  --uk-error-bg: #FFEDEA;
+  --uk-error-text: #690005;
+}
+
+/* Base & Mobile Readability */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--uk-surface);
+  color: var(--uk-text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+/* Icon Font Helper (Externalized to keep Blade views clean) */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Horizontal Scrollable Filter Strip (Hide scrollbars cleanly on Android) */
+.uk-scroll-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+}
+
+.uk-scroll-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Top Navigation Shell */
+.uk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--uk-surface-card);
+  border-bottom: 1px solid var(--uk-border);
+}
+
+/* Mobile Bottom Navigation Dock */
+.uk-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background-color: var(--uk-surface-card);
+  border-top: 1px solid var(--uk-border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.uk-bottom-nav-item {
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  transition: color 120ms ease-out;
+}
+
+/* Main Content Safe Bottom Padding for Fixed Mobile Nav */
+.uk-main-with-bottom-nav {
+  padding-bottom: 88px;
+}
+
+@media (min-width: 768px) {
+  .uk-main-with-bottom-nav {
+    padding-bottom: 40px;
+  }
+}
+
+/* Card Aspect Ratio Media */
+.uk-card-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--uk-surface-muted);
+  display: block;
+}
+
+.uk-lost-thumb {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  background-color: var(--uk-surface-muted);
+  flex-shrink: 0;
+}
+
+/* Modal Backdrop & Sheet */
+.uk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(11, 28, 48, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .uk-modal-backdrop {
+    align-items: center;
+    padding: 16px;
+  }
+}
+
+.uk-modal-sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--uk-surface-card);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  border: 1px solid var(--uk-border);
+}
+
+@media (min-width: 640px) {
+  .uk-modal-sheet {
+    border-radius: 16px;
+  }
+}
+
+/* Upload Dropzone */
+.uk-dropzone {
+  border: 2px dashed var(--uk-border);
+  border-radius: 12px;
+  background-color: var(--uk-surface);
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.uk-dropzone:hover,
+.uk-dropzone:focus-within {
+  border-color: var(--uk-primary);
+  background-color: var(--uk-surface-muted);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body">
+
+  <!-- Contextual Detail Header -->
+  <header class="uk-topbar">
+    <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../vendor-storefront/VendorStorefront.html" aria-label="Back to Storefront" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-muted no-underline">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">My Cart</h1>
+      </div>
+      <span id="cart-item-badge" class="px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2 items</span>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-2xl mx-auto px-page-margin pt-gutter-lg uk-main-with-bottom-nav flex flex-col gap-gutter-lg">
+
+    <!-- Cart Items List -->
+    <section class="flex flex-col gap-gutter-sm" aria-label="Cart items">
+      <!-- Item 1 -->
+      <article class="uk-cart-row bg-surface-card border border-outline-variant rounded-md p-gutter-md flex gap-gutter-md items-center" data-unit-price="1500">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNEx7kiGWnL4mPh3Is-FmrxDPK2kN1vQwv27-nqTtrZnRRnBYOsNJNObiOuireOFgOrV4VUufX9r8b2EoD9cDHhIjvjKnHxh3DV7NZgy2AxFwn_mcb_bi-dToR4amG4-O9TVQS94qO-Ut1BNQ2HPNKIASzohk0IBZWyJTgjrTg0PTDTo69OuTiAytuCWVy9oxQKm3UaRpzwgvvvynnIxXbqA7eECr9iNz57Ey9_J0551blh9El" alt="Hot Beef Meat Pie &amp; Puff-Puff Pack" class="w-20 h-20 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="0af40c272276ad6c===../../images/food_meatpie.jpg">
+        <div class="flex-1 flex flex-col gap-gutter-xs">
+          <div class="flex items-start justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hot Beef Meat Pie &amp; Puff-Puff Pack</h2>
+            <button type="button" class="uk-remove-item text-text-secondary hover:text-error p-1 cursor-pointer" aria-label="Remove item">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+          <a href="../vendor-storefront/VendorStorefront.html" class="font-body text-body-sm text-primary hover:underline" data-design-text-token="body-sm">Amina&#39;s Campus Kitchen</a>
+          <div class="flex items-center justify-between pt-1">
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₦1,500</span>
+            <div class="inline-flex items-center gap-2 border border-outline-variant rounded-full px-2 py-0.5 bg-surface">
+              <button type="button" class="uk-qty-dec w-7 h-7 inline-flex items-center justify-center text-on-surface cursor-pointer" aria-label="Decrease quantity">−</button>
+              <span class="uk-qty-val font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">1</span>
+              <button type="button" class="uk-qty-inc w-7 h-7 inline-flex items-center justify-center text-on-surface cursor-pointer" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Item 2 -->
+      <article class="uk-cart-row bg-surface-card border border-outline-variant rounded-md p-gutter-md flex gap-gutter-md items-center" data-unit-price="800">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxxh0kmb-Uk3w-t9R2eFECwnsiWynBO4-3HI-tKCfA7c_13FVJm2n8ti0N0i0oM46R4jVjeaXpJTCUIbv6-9_thWa-eewa-vVbVrxYi5bAyiLMhMgec7C_a8DnoREdSfl_Z_djLqnEutoxDUsAGm02NB_0q2p7T6VkxwVI74IzTwbDpoxcGJA3tJHTD2-nRusmwlD1c4bJ19jYE_4snhun4iInh92usPjunu3YoFisGDUaFkfJ7vOZ" alt="Project Spiral Binding &amp; Fast Print" class="w-20 h-20 rounded object-cover border border-outline-variant shrink-0" data-stitch-original-src="1c3d8d0ac2ba7626===../../images/printing_notes.jpg">
+        <div class="flex-1 flex flex-col gap-gutter-xs">
+          <div class="flex items-start justify-between gap-gutter-xs">
+            <h2 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Project Spiral Binding &amp; Fast Print</h2>
+            <button type="button" class="uk-remove-item text-text-secondary hover:text-error p-1 cursor-pointer" aria-label="Remove item">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">delete</span>
+            </button>
+          </div>
+          <a href="../vendor-storefront/VendorStorefront.html" class="font-body text-body-sm text-primary hover:underline" data-design-text-token="body-sm">Chidi Okafor • Library Annex</a>
+          <div class="flex items-center justify-between pt-1">
+            <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₦800</span>
+            <div class="inline-flex items-center gap-2 border border-outline-variant rounded-full px-2 py-0.5 bg-surface">
+              <button type="button" class="uk-qty-dec w-7 h-7 inline-flex items-center justify-center text-on-surface cursor-pointer" aria-label="Decrease quantity">−</button>
+              <span class="uk-qty-val font-mono text-label-sm tabular-nums" data-design-text-token="label-sm">1</span>
+              <button type="button" class="uk-qty-inc w-7 h-7 inline-flex items-center justify-center text-on-surface cursor-pointer" aria-label="Increase quantity">+</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Campus Delivery & Paystack Checkout Form -->
+    <form id="cart-checkout-form" class="bg-surface-card border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Campus Delivery &amp; Payment</h2>
+        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm" data-design-text-token="label-sm">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">lock</span>
+          <span>Paystack</span>
+        </span>
+      </div>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Campus Delivery Location *</span>
+        <select id="cart-delivery-zone" required class="w-full min-h-[44px] px-gutter-md rounded border border-outline-variant bg-surface text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          <option value="North Core">North Core (Engineering / Science)</option>
+          <option value="South Core">South Core (Admin / Agric)</option>
+          <option value="Female Hostel Block C">Female Hostel Block C</option>
+          <option value="New Male Hostel">New Male Hostel</option>
+          <option value="University Library">University Library Gate</option>
+        </select>
+      </label>
+
+      <label class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Room / Landmark Note</span>
+        <input id="cart-delivery-note" type="text" placeholder="e.g. Room 204 or beside Lecture Theatre 1" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface text-on-surface placeholder:text-text-secondary font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+      </label>
+
+      <!-- Order Summary -->
+      <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+        <div class="flex justify-between font-body text-body-sm text-text-secondary">
+          <span>Items Subtotal</span>
+          <span id="cart-subtotal" class="font-mono tabular-nums">₦2,300</span>
+        </div>
+        <div class="flex justify-between font-body text-body-sm text-text-secondary">
+          <span>Platform Service Fee (2.5%)</span>
+          <span id="cart-platform-fee" class="font-mono tabular-nums">₦58</span>
+        </div>
+        <div class="flex justify-between font-body text-body-sm text-text-secondary">
+          <span>Campus Delivery Fee</span>
+          <span class="font-mono tabular-nums">₦300</span>
+        </div>
+        <div class="flex justify-between font-title text-title-md text-on-surface pt-1">
+          <span>Total</span>
+          <span id="cart-total" class="font-mono text-primary tabular-nums">₦2,658</span>
+        </div>
+      </div>
+
+      <button type="submit" class="w-full min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+        <span id="cart-pay-btn-label" data-design-text-token="label-lg">Pay ₦2,658 with Paystack</span>
+      </button>
+    </form>
+
+    <!-- Success Receipt -->
+    <div id="cart-success" hidden class="bg-success-container text-on-success-container border border-success rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">check_circle</span>
+        <span class="font-title text-title-md" data-design-text-token="title-md">Order Confirmed</span>
+      </div>
+      <p id="cart-receipt-text" class="font-body text-body-sm" data-design-text-token="body-sm"></p>
+    </div>
+  </main>
+
+  <!-- Paystack Payment Modal -->
+  <div id="paystack-modal" hidden role="dialog" aria-modal="true" aria-labelledby="paystack-modal-title" class="fixed inset-0 z-50 bg-on-surface/50 flex items-center justify-center p-page-margin">
+    <div class="w-full max-w-md bg-surface-card border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="flex items-start justify-between gap-gutter-sm border-b border-outline-variant pb-gutter-sm">
+        <div class="flex flex-col gap-0.5">
+          <div class="flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">lock</span>
+            <h2 id="paystack-modal-title" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Paystack Checkout</h2>
+          </div>
+          <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">terhemba.iorpuu@uam.edu.ng</span>
+        </div>
+        <div class="flex items-center gap-gutter-xs">
+          <span id="paystack-modal-amount" class="font-mono text-title-md text-primary tabular-nums" data-design-text-token="title-md">₦2,658</span>
+          <button type="button" id="close-paystack-modal" aria-label="Close Paystack checkout" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface border border-outline-variant text-text-secondary hover:text-on-surface cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Paystack Channel Tabs -->
+      <div class="grid grid-cols-3 gap-gutter-xs p-1 rounded bg-surface-muted border border-outline-variant" role="tablist" aria-label="Paystack payment channels">
+        <button type="button" data-psk-tab="card" aria-pressed="true" class="uk-psk-tab min-h-[40px] rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer">Card</button>
+        <button type="button" data-psk-tab="bank" aria-pressed="false" class="uk-psk-tab min-h-[40px] rounded text-on-surface-muted hover:bg-surface-card font-label text-label-sm cursor-pointer">Bank</button>
+        <button type="button" data-psk-tab="ussd" aria-pressed="false" class="uk-psk-tab min-h-[40px] rounded text-on-surface-muted hover:bg-surface-card font-label text-label-sm cursor-pointer">USSD</button>
+      </div>
+
+      <!-- Card Channel -->
+      <div id="psk-panel-card" class="flex flex-col gap-gutter-sm">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Card Number</span>
+          <input type="text" inputmode="numeric" placeholder="5399 8300 0000 4128" value="5399 8300 0000 4128" class="w-full min-h-[44px] px-gutter-md rounded border border-outline-variant bg-surface text-on-surface font-mono text-body-md">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">Card Expiry</span>
+            <input type="text" placeholder="MM/YY" value="08/28" class="w-full min-h-[44px] px-gutter-md rounded border border-outline-variant bg-surface text-on-surface font-mono text-body-md">
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-on-surface" data-design-text-token="label-sm">CVV</span>
+            <input type="password" inputmode="numeric" placeholder="123" value="412" class="w-full min-h-[44px] px-gutter-md rounded border border-outline-variant bg-surface text-on-surface font-mono text-body-md">
+          </label>
+        </div>
+      </div>
+
+      <!-- Bank Transfer Channel -->
+      <div id="psk-panel-bank" hidden class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Transfer exact amount to Paystack account</span>
+        <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Wema Bank (Paystack)</span>
+        <span class="font-mono text-headline-md text-primary tabular-nums" data-design-text-token="headline-md">9842105543</span>
+        <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Uni Konet Escrow • Expires in 29:45</span>
+      </div>
+
+      <!-- USSD Channel -->
+      <div id="psk-panel-ussd" hidden class="bg-surface border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-sm text-text-secondary" data-design-text-token="label-sm">Dial on your phone to authorize</span>
+        <span class="font-mono text-title-md text-primary tabular-nums" data-design-text-token="title-md">*737*2*2658#</span>
+        <span class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">GTBank / Access / Zenith / First Bank USSD supported</span>
+      </div>
+
+      <button type="button" id="confirm-paystack-btn" class="w-full min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+        <span id="confirm-paystack-label" data-design-text-token="label-lg">Confirm &amp; Pay ₦2,658</span>
+      </button>
+      <p class="text-center font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Secured by Paystack • 2.5% platform fee included</p>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation (Shared Shell) -->
+  <nav aria-label="Mobile bottom navigation" class="uk-bottom-nav md:hidden">
+    <div class="grid grid-cols-4">
+      <a href="../marketplace/Marketplace.html" class="uk-bottom-nav-item text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Market</span>
+      </a>
+      <a href="../lost-and-found/LostAndFound.html" class="uk-bottom-nav-item text-text-secondary hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">find_in_page</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Lost &amp; Found</span>
+      </a>
+      <a href="../messages/Messages.html" class="uk-bottom-nav-item text-text-secondary hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">chat</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Messages</span>
+      </a>
+      <a href="../profile/Profile.html" class="uk-bottom-nav-item text-text-secondary hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const deliveryFee = 300;
+      const subtotalEl = document.getElementById('cart-subtotal');
+      const feeEl = document.getElementById('cart-platform-fee');
+      const totalEl = document.getElementById('cart-total');
+      const btnLabelEl = document.getElementById('cart-pay-btn-label');
+      const badgeEl = document.getElementById('cart-item-badge');
+      const formEl = document.getElementById('cart-checkout-form');
+      const successEl = document.getElementById('cart-success');
+      const receiptEl = document.getElementById('cart-receipt-text');
+      const pskModal = document.getElementById('paystack-modal');
+      const pskAmountEl = document.getElementById('paystack-modal-amount');
+      const pskConfirmLabel = document.getElementById('confirm-paystack-label');
+      const closePskBtn = document.getElementById('close-paystack-modal');
+      const confirmPskBtn = document.getElementById('confirm-paystack-btn');
+      let activePskChannel = 'Card';
+
+      function recalc() {
+        let sub = 0;
+        let count = 0;
+        document.querySelectorAll('.uk-cart-row').forEach(function (row) {
+          if (row.hidden) return;
+          const unit = parseInt(row.dataset.unitPrice, 10) || 0;
+          const qty = parseInt(row.querySelector('.uk-qty-val').textContent, 10) || 1;
+          sub += unit * qty;
+          count += qty;
+        });
+        const fee = count > 0 ? Math.round(sub * 0.025) : 0;
+        const total = count > 0 ? sub + fee + deliveryFee : 0;
+        const formattedTotal = '₦' + total.toLocaleString();
+        subtotalEl.textContent = '₦' + sub.toLocaleString();
+        feeEl.textContent = '₦' + fee.toLocaleString();
+        totalEl.textContent = formattedTotal;
+        btnLabelEl.textContent = 'Pay ' + formattedTotal + ' with Paystack';
+        pskAmountEl.textContent = formattedTotal;
+        pskConfirmLabel.textContent = 'Confirm & Pay ' + formattedTotal;
+        badgeEl.textContent = count + (count === 1 ? ' item' : ' items');
+      }
+
+      function showReceipt(methodLabel) {
+        const zone = document.getElementById('cart-delivery-zone').value;
+        const note = document.getElementById('cart-delivery-note').value.trim();
+        receiptEl.textContent = 'Ref: PSK-UK-90844 • Paid ' + totalEl.textContent + ' via ' + methodLabel + ' (includes 2.5% platform fee) • Delivering to ' + zone + (note ? ' (' + note + ')' : '') + '.';
+        successEl.hidden = false;
+      }
+
+      document.querySelectorAll('.uk-psk-tab').forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const target = tab.dataset.pskTab;
+          activePskChannel = tab.textContent.trim();
+          document.querySelectorAll('.uk-psk-tab').forEach(function (t) {
+            const on = t === tab;
+            t.setAttribute('aria-pressed', on ? 'true' : 'false');
+            t.className = on
+              ? 'uk-psk-tab min-h-[40px] rounded bg-primary text-on-primary font-label text-label-sm cursor-pointer'
+              : 'uk-psk-tab min-h-[40px] rounded text-on-surface-muted hover:bg-surface-card font-label text-label-sm cursor-pointer';
+          });
+          document.getElementById('psk-panel-card').hidden = target !== 'card';
+          document.getElementById('psk-panel-bank').hidden = target !== 'bank';
+          document.getElementById('psk-panel-ussd').hidden = target !== 'ussd';
+        });
+      });
+
+      document.querySelectorAll('.uk-qty-inc').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const valEl = btn.parentElement.querySelector('.uk-qty-val');
+          valEl.textContent = parseInt(valEl.textContent, 10) + 1;
+          recalc();
+        });
+      });
+
+      document.querySelectorAll('.uk-qty-dec').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const valEl = btn.parentElement.querySelector('.uk-qty-val');
+          const next = Math.max(1, parseInt(valEl.textContent, 10) - 1);
+          valEl.textContent = next;
+          recalc();
+        });
+      });
+
+      document.querySelectorAll('.uk-remove-item').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          btn.closest('.uk-cart-row').hidden = true;
+          recalc();
+        });
+      });
+
+      formEl.addEventListener('submit', function (e) {
+        e.preventDefault();
+        pskModal.hidden = false;
+      });
+
+      closePskBtn.addEventListener('click', function () {
+        pskModal.hidden = true;
+      });
+
+      confirmPskBtn.addEventListener('click', function () {
+        pskModal.hidden = true;
+        showReceipt('Paystack (' + activePskChannel + ')');
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,469 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uni Konet — Student Onboarding (Login &amp; Register)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="75e6571832d4fe0d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3D3E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCF9FA',
+        'on-primary-container': '#002020',
+        'primary-hover': '#053637',
+        'accent': '#D97706',
+        'on-accent': '#151D1D',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#4D2600',
+        'surface': '#F8FAFC',
+        'on-surface': '#0B1C30',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B1C30',
+        'surface-muted': '#EAF2F2',
+        'on-surface-muted': '#2A3232',
+        'text-secondary': '#404848',
+        'outline': '#8A9292',
+        'outline-variant': '#DCE4E4',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#151D1D',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="bdc6882b199a2ab1===../../css/unikonet.css">/* ==========================================================================
+   Uni Konet — External Stylesheet (Laravel Blade Ready)
+   JOSTUM Campus Marketplace & Searchable Lost & Found Hub
+   ========================================================================== */
+
+:root {
+  --uk-primary: #0F3D3E;
+  --uk-primary-hover: #053637;
+  --uk-primary-container: #CCF9FA;
+  --uk-on-primary-container: #002020;
+  --uk-accent: #D97706;
+  --uk-accent-container: #FFEDE3;
+  --uk-on-accent-container: #4D2600;
+  --uk-surface: #F8FAFC;
+  --uk-surface-card: #FFFFFF;
+  --uk-surface-muted: #EAF2F2;
+  --uk-text-primary: #0B1C30;
+  --uk-text-secondary: #404848;
+  --uk-border: #DCE4E4;
+  --uk-success: #15803D;
+  --uk-success-bg: #DCFCE7;
+  --uk-success-text: #14532D;
+  --uk-error: #DC2626;
+  --uk-error-bg: #FFEDEA;
+  --uk-error-text: #690005;
+}
+
+/* Base & Mobile Readability */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--uk-surface);
+  color: var(--uk-text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+/* Icon Font Helper (Externalized to keep Blade views clean) */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Horizontal Scrollable Filter Strip (Hide scrollbars cleanly on Android) */
+.uk-scroll-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+}
+
+.uk-scroll-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Top Navigation Shell */
+.uk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--uk-surface-card);
+  border-bottom: 1px solid var(--uk-border);
+}
+
+/* Mobile Bottom Navigation Dock */
+.uk-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background-color: var(--uk-surface-card);
+  border-top: 1px solid var(--uk-border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.uk-bottom-nav-item {
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  transition: color 120ms ease-out;
+}
+
+/* Main Content Safe Bottom Padding for Fixed Mobile Nav */
+.uk-main-with-bottom-nav {
+  padding-bottom: 88px;
+}
+
+@media (min-width: 768px) {
+  .uk-main-with-bottom-nav {
+    padding-bottom: 40px;
+  }
+}
+
+/* Card Aspect Ratio Media */
+.uk-card-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--uk-surface-muted);
+  display: block;
+}
+
+.uk-lost-thumb {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  background-color: var(--uk-surface-muted);
+  flex-shrink: 0;
+}
+
+/* Modal Backdrop & Sheet */
+.uk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(11, 28, 48, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .uk-modal-backdrop {
+    align-items: center;
+    padding: 16px;
+  }
+}
+
+.uk-modal-sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--uk-surface-card);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  border: 1px solid var(--uk-border);
+}
+
+@media (min-width: 640px) {
+  .uk-modal-sheet {
+    border-radius: 16px;
+  }
+}
+
+/* Upload Dropzone */
+.uk-dropzone {
+  border: 2px dashed var(--uk-border);
+  border-radius: 12px;
+  background-color: var(--uk-surface);
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.uk-dropzone:hover,
+.uk-dropzone:focus-within {
+  border-color: var(--uk-primary);
+  background-color: var(--uk-surface-muted);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body flex flex-col justify-center py-gutter-xl px-page-margin">
+
+  <main class="w-full max-w-md mx-auto flex flex-col gap-gutter-lg">
+
+    <!-- Brand Identity Header -->
+    <header class="flex flex-col items-center text-center gap-gutter-sm">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-primary text-on-primary" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M5.5 4.5V13C5.5 16.5899 8.41015 19.5 12 19.5C15.5899 19.5 18.5 16.5899 18.5 13V4.5" stroke="currentColor" stroke-width="2.75" stroke-linecap="round"></path>
+          <circle cx="18.5" cy="5.5" r="2.25" fill="#D97706"></circle>
+        </svg>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Uni Konet</h1>
+        <span data-component-id="badge-verified" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container">
+          <span class="material-symbols-outlined text-[12px]" aria-hidden="true">verified</span>
+          <span class="font-label text-label-sm" data-design-text-token="label-sm">Verified Campus</span>
+        </span>
+      </div>
+      <p class="font-body text-body-md text-text-secondary text-pretty" data-design-text-token="body-md">Sign in or verify your student account to buy, sell, and recover lost items safely on campus.</p>
+    </header>
+
+    <!-- Auth Card -->
+    <section class="bg-surface-card border border-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-lg" aria-label="Student authentication">
+
+      <!-- Login / Register Tab Switcher -->
+      <div class="grid grid-cols-2 gap-gutter-xs p-1 rounded bg-surface-muted border border-outline-variant" role="tablist">
+        <button type="button" data-auth-tab="login" aria-selected="true" class="uk-auth-tab min-h-[40px] rounded bg-primary text-on-primary font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Student Login</span>
+        </button>
+        <button type="button" data-auth-tab="register" aria-selected="false" class="uk-auth-tab min-h-[40px] rounded text-on-surface-muted hover:bg-surface-card font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Register</span>
+        </button>
+      </div>
+
+      <!-- Login Panel -->
+      <form id="panel-login" class="flex flex-col gap-gutter-md" action="../marketplace/Marketplace.html">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">JOSTUM Email or Username</span>
+          <input type="text" required placeholder="e.g. terhemba@jostum.edu.ng" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-card text-on-surface placeholder:text-text-secondary font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Password</span>
+          <div class="relative flex items-center">
+            <input id="login-pass" type="password" required placeholder="Enter your password" autocomplete="current-password" class="w-full min-h-[44px] pl-gutter-md pr-12 py-gutter-sm rounded border border-outline-variant bg-surface-card text-on-surface placeholder:text-text-secondary font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            <button type="button" id="toggle-pass-btn" aria-label="Show password" class="absolute right-1 w-10 h-10 inline-flex items-center justify-center text-text-secondary hover:text-primary cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+        </label>
+
+        <div class="flex items-center justify-between text-body-sm">
+          <label class="inline-flex items-center gap-2 text-on-surface cursor-pointer">
+            <input type="checkbox" class="rounded border-outline-variant text-primary focus:ring-primary">
+            <span data-design-text-token="body-sm">Keep me signed in</span>
+          </label>
+          <a href="#forgot" class="font-label text-label-sm text-primary hover:underline" data-design-text-token="label-sm">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="w-full min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Sign In to Uni Konet</span>
+        </button>
+      </form>
+
+      <!-- Register Panel -->
+      <form id="panel-register" hidden class="flex flex-col gap-gutter-md" action="../profile/Profile.html">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Full Name</span>
+          <input type="text" required placeholder="As on your student ID card" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-card text-on-surface placeholder:text-text-secondary font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Student Email or Username</span>
+          <input type="email" required placeholder="name@university.edu.ng" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-card text-on-surface placeholder:text-text-secondary font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">University / Polytechnic / College</span>
+          <select required class="w-full min-h-[44px] px-gutter-md rounded border border-outline-variant bg-surface-card text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+            <option value>Select your institution...</option>
+            <optgroup label="Universities">
+              <option value="jostum">Joseph Sarwuan Tarka University, Makurdi (JOSTUM)</option>
+              <option value="bsu">Benue State University, Makurdi (BSU)</option>
+              <option value="unilag">University of Lagos (UNILAG)</option>
+              <option value="ui">University of Ibadan (UI)</option>
+              <option value="abu">Ahmadu Bello University, Zaria (ABU)</option>
+              <option value="unn">University of Nigeria, Nsukka (UNN)</option>
+              <option value="oau">Obafemi Awolowo University, Ile-Ife (OAU)</option>
+              <option value="futminna">Federal University of Technology, Minna (FUTMINNA)</option>
+              <option value="uniabuja">University of Abuja (UNIABUJA)</option>
+              <option value="covenant">Covenant University, Ota</option>
+            </optgroup>
+            <optgroup label="Polytechnics">
+              <option value="benpoly">Benue State Polytechnic, Ugbokolo</option>
+              <option value="yabatech">Yaba College of Technology (YABATECH)</option>
+              <option value="fedpolynas">Federal Polytechnic, Nasarawa</option>
+              <option value="kadpoly">Kaduna Polytechnic</option>
+              <option value="auchipoly">Auchi Polytechnic</option>
+              <option value="fedpolynek">Federal Polytechnic, Nekede</option>
+            </optgroup>
+            <optgroup label="Colleges of Education">
+              <option value="coekatsinaala">College of Education, Katsina-Ala</option>
+              <option value="coeoju">College of Education, Oju</option>
+              <option value="fcetakoka">Federal College of Education (Tech), Akoka</option>
+              <option value="fcezaria">Federal College of Education, Zaria</option>
+              <option value="afued">Adeyemi Federal University of Education, Ondo</option>
+            </optgroup>
+          </select>
+        </label>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Campus Zone</span>
+            <select class="w-full min-h-[44px] px-gutter-md rounded border border-outline-variant bg-surface-card text-on-surface font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+              <option>North Core</option>
+              <option>South Core</option>
+              <option>Hostels</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Department</span>
+            <input type="text" required placeholder="e.g. Computer Sci." class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-card text-on-surface placeholder:text-text-secondary font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+          </label>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Create Password</span>
+          <input type="password" required placeholder="Minimum 8 characters" autocomplete="new-password" class="w-full min-h-[44px] px-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-card text-on-surface placeholder:text-text-secondary font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+
+        <button type="submit" class="w-full min-h-[48px] rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+          <span data-design-text-token="label-lg">Create Verified Student Account</span>
+        </button>
+      </form>
+    </section>
+
+    <!-- Footer Note -->
+    
+  </main>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.uk-auth-tab');
+      const loginForm = document.getElementById('panel-login');
+      const regForm = document.getElementById('panel-register');
+      const passInput = document.getElementById('login-pass');
+      const toggleBtn = document.getElementById('toggle-pass-btn');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          const isLogin = tab.dataset.authTab === 'login';
+          tabs.forEach(function (t) {
+            const on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.className = on
+              ? 'uk-auth-tab min-h-[40px] rounded bg-primary text-on-primary font-label text-label-lg cursor-pointer'
+              : 'uk-auth-tab min-h-[40px] rounded text-on-surface-muted hover:bg-surface-card font-label text-label-lg cursor-pointer';
+          });
+          loginForm.hidden = !isLogin;
+          regForm.hidden = isLogin;
+        });
+      });
+
+      toggleBtn.addEventListener('click', function () {
+        const hidden = passInput.type === 'password';
+        passInput.type = hidden ? 'text' : 'password';
+        toggleBtn.querySelector('span').textContent = hidden ? 'visibility_off' : 'visibility';
+      });
+    })();
+  </script>
+
+
+</body></html>

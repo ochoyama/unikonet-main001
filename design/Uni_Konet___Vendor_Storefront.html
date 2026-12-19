@@ -1,0 +1,480 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Uni Konet — Student Storefront</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="75e6571832d4fe0d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3D3E',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#CCF9FA',
+        'on-primary-container': '#002020',
+        'primary-hover': '#053637',
+        'accent': '#D97706',
+        'on-accent': '#151D1D',
+        'accent-container': '#FFEDE3',
+        'on-accent-container': '#4D2600',
+        'surface': '#F8FAFC',
+        'on-surface': '#0B1C30',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#0B1C30',
+        'surface-muted': '#EAF2F2',
+        'on-surface-muted': '#2A3232',
+        'text-secondary': '#404848',
+        'outline': '#8A9292',
+        'outline-variant': '#DCE4E4',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#151D1D',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#DC2626',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <style data-stitch-original-href="bdc6882b199a2ab1===../../css/unikonet.css">/* ==========================================================================
+   Uni Konet — External Stylesheet (Laravel Blade Ready)
+   JOSTUM Campus Marketplace & Searchable Lost & Found Hub
+   ========================================================================== */
+
+:root {
+  --uk-primary: #0F3D3E;
+  --uk-primary-hover: #053637;
+  --uk-primary-container: #CCF9FA;
+  --uk-on-primary-container: #002020;
+  --uk-accent: #D97706;
+  --uk-accent-container: #FFEDE3;
+  --uk-on-accent-container: #4D2600;
+  --uk-surface: #F8FAFC;
+  --uk-surface-card: #FFFFFF;
+  --uk-surface-muted: #EAF2F2;
+  --uk-text-primary: #0B1C30;
+  --uk-text-secondary: #404848;
+  --uk-border: #DCE4E4;
+  --uk-success: #15803D;
+  --uk-success-bg: #DCFCE7;
+  --uk-success-text: #14532D;
+  --uk-error: #DC2626;
+  --uk-error-bg: #FFEDEA;
+  --uk-error-text: #690005;
+}
+
+/* Base & Mobile Readability */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--uk-surface);
+  color: var(--uk-text-primary);
+  margin: 0;
+  padding: 0;
+}
+
+/* Icon Font Helper (Externalized to keep Blade views clean) */
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Horizontal Scrollable Filter Strip (Hide scrollbars cleanly on Android) */
+.uk-scroll-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+}
+
+.uk-scroll-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* Top Navigation Shell */
+.uk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--uk-surface-card);
+  border-bottom: 1px solid var(--uk-border);
+}
+
+/* Mobile Bottom Navigation Dock */
+.uk-bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  background-color: var(--uk-surface-card);
+  border-top: 1px solid var(--uk-border);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+.uk-bottom-nav-item {
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  text-decoration: none;
+  transition: color 120ms ease-out;
+}
+
+/* Main Content Safe Bottom Padding for Fixed Mobile Nav */
+.uk-main-with-bottom-nav {
+  padding-bottom: 88px;
+}
+
+@media (min-width: 768px) {
+  .uk-main-with-bottom-nav {
+    padding-bottom: 40px;
+  }
+}
+
+/* Card Aspect Ratio Media */
+.uk-card-media {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background-color: var(--uk-surface-muted);
+  display: block;
+}
+
+.uk-lost-thumb {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  background-color: var(--uk-surface-muted);
+  flex-shrink: 0;
+}
+
+/* Modal Backdrop & Sheet */
+.uk-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background-color: rgba(11, 28, 48, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0;
+}
+
+@media (min-width: 640px) {
+  .uk-modal-backdrop {
+    align-items: center;
+    padding: 16px;
+  }
+}
+
+.uk-modal-sheet {
+  width: 100%;
+  max-width: 520px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background-color: var(--uk-surface-card);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  border: 1px solid var(--uk-border);
+}
+
+@media (min-width: 640px) {
+  .uk-modal-sheet {
+    border-radius: 16px;
+  }
+}
+
+/* Upload Dropzone */
+.uk-dropzone {
+  border: 2px dashed var(--uk-border);
+  border-radius: 12px;
+  background-color: var(--uk-surface);
+  transition: border-color 120ms ease-out, background-color 120ms ease-out;
+}
+
+.uk-dropzone:hover,
+.uk-dropzone:focus-within {
+  border-color: var(--uk-primary);
+  background-color: var(--uk-surface-muted);
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+</head>
+<body class="min-h-screen bg-surface text-on-surface font-body">
+
+  <!-- Contextual Detail Header -->
+  <header class="uk-topbar">
+    <div class="max-w-6xl mx-auto px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../marketplace/Marketplace.html" aria-label="Back to Marketplace" class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-muted no-underline">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+        </a>
+        <div class="flex items-center gap-gutter-xs">
+          <span class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Student Storefront</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs">
+        <a href="../messages/Messages.html" aria-label="Open notifications and messages" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-muted no-underline">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span class="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-accent" aria-hidden="true"></span>
+        </a>
+        <a href="../cart/Cart.html" aria-label="View cart" class="relative inline-flex items-center justify-center w-11 h-11 rounded-full bg-surface border border-outline-variant text-on-surface hover:bg-surface-muted no-underline">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+          <span id="store-cart-badge" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1 rounded-full bg-accent text-on-accent font-label text-label-sm tabular-nums" data-design-text-token="label-sm">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-page-margin pt-gutter-lg uk-main-with-bottom-nav flex flex-col gap-gutter-lg">
+
+    <!-- Public Student / Business Profile Card -->
+    <section class="bg-surface-card border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md" aria-label="Public vendor profile">
+      <div class="flex items-start justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBA3BUJugvoWVADwmq9I650vz8alB9U4AyghP3nt7Ewy0ZfmgTgt337n2pAG0P1R7LxRlV55IsjBkcaeI1TWgUklHM6cQcSgVEG23euxCmg0g9yk64KzyRrp2imQ1ptz6NfadVGF0l8YUi7jkhU4Eze2CiN3TTKRaeei021VRwnJAHG5ekQlU5d-wV9b_rMhKeNNQoG2QmffhExyMeOJQCKku8VsP8t_xWEdm3upxsyz_OYwqSGm04W" alt="Amina Yusuf profile photo" class="w-16 h-16 rounded-full object-cover border border-outline-variant shrink-0" data-stitch-original-src="874a371703843a2e===../../images/avatar_student.jpg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex flex-wrap items-center gap-gutter-xs">
+              <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Amina Yusuf</h1>
+              <span data-component-id="badge-verified" data-component-type="badge" data-component-variant="status" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container">
+                <span class="material-symbols-outlined text-[12px]" aria-hidden="true">verified</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Verified Student</span>
+              </span>
+            </div>
+            <p class="font-title text-title-md text-primary" data-design-text-token="title-md">Amina&#39;s Campus Kitchen</p>
+            <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">JOSTUM • Food Science • 300L</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-gutter-md text-body-sm text-text-secondary">
+        <span class="inline-flex items-center gap-1">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">location_on</span>
+          <span>Female Hostel Block C</span>
+        </span>
+        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-accent-container text-on-accent-container">
+          <span class="material-symbols-outlined text-[14px]" aria-hidden="true">star</span>
+          <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">4.9 (28 reviews)</span>
+        </span>
+      </div>
+
+      <p class="font-body text-body-md text-on-surface text-pretty" data-design-text-token="body-md">
+        Freshly baked beef meat pies, puff-puff, and chilled drinks prepared daily. Same-hour campus delivery to North Core, South Core, and Hostels.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+        <a href="../messages/Messages.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg no-underline">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-lg">Message Seller</span>
+        </a>
+        <a href="../cart/Cart.html" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-gutter-md rounded bg-surface-card text-primary border border-outline-variant hover:bg-surface-muted font-label text-label-lg no-underline">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+          <span data-design-text-token="label-lg">View Cart</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Active Storefront Listings -->
+    <section class="flex flex-col gap-gutter-md" aria-labelledby="store-listings-heading">
+      <div class="flex items-baseline justify-between">
+        <h2 id="store-listings-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Active Listings</h2>
+        <span class="font-mono text-label-sm text-text-secondary tabular-nums" data-design-text-token="label-sm">2 items</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+        <article class="bg-surface-card border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDNEx7kiGWnL4mPh3Is-FmrxDPK2kN1vQwv27-nqTtrZnRRnBYOsNJNObiOuireOFgOrV4VUufX9r8b2EoD9cDHhIjvjKnHxh3DV7NZgy2AxFwn_mcb_bi-dToR4amG4-O9TVQS94qO-Ut1BNQ2HPNKIASzohk0IBZWyJTgjrTg0PTDTo69OuTiAytuCWVy9oxQKm3UaRpzwgvvvynnIxXbqA7eECr9iNz57Ey9_J0551blh9El" alt="Fresh Nigerian meat pies and puff-puff in a clear takeaway pack" class="uk-card-media" data-stitch-original-src="0af40c272276ad6c===../../images/food_meatpie.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Hot Beef Meat Pie &amp; Puff-Puff Pack</h3>
+              <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₦1,500</p>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">In stock • Ready for campus delivery</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md pb-gutter-md">
+            <button type="button" class="uk-add-cart-btn w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+              <span data-design-text-token="label-lg">Add to Cart</span>
+            </button>
+          </footer>
+        </article>
+
+        <article class="bg-surface-card border border-outline-variant rounded-md overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxxh0kmb-Uk3w-t9R2eFECwnsiWynBO4-3HI-tKCfA7c_13FVJm2n8ti0N0i0oM46R4jVjeaXpJTCUIbv6-9_thWa-eewa-vVbVrxYi5bAyiLMhMgec7C_a8DnoREdSfl_Z_djLqnEutoxDUsAGm02NB_0q2p7T6VkxwVI74IzTwbDpoxcGJA3tJHTD2-nRusmwlD1c4bJ19jYE_4snhun4iInh92usPjunu3YoFisGDUaFkfJ7vOZ" alt="Study snack and beverage combo pack" class="uk-card-media" data-stitch-original-src="1c3d8d0ac2ba7626===../../images/printing_notes.jpg">
+            <div class="p-gutter-md flex flex-col gap-gutter-xs">
+              <h3 class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Lecture Break Combo (Pie + Zobo)</h3>
+              <p class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₦2,000</p>
+              <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">Delivered between 10 AM – 4 PM</p>
+            </div>
+          </div>
+          <footer class="px-gutter-md pb-gutter-md">
+            <button type="button" class="uk-add-cart-btn w-full inline-flex items-center justify-center gap-2 min-h-[44px] px-gutter-md rounded bg-primary text-on-primary hover:bg-primary-hover font-label text-label-lg cursor-pointer">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+              <span data-design-text-token="label-lg">Add to Cart</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Verified Student Reviews -->
+    <section class="flex flex-col gap-gutter-md" aria-labelledby="reviews-heading">
+      <h2 id="reviews-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Student Reviews</h2>
+
+      <div class="flex flex-col gap-gutter-sm">
+        <article class="bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Terna A. • Electrical Eng. 400L</span>
+            <span class="font-label text-label-sm text-on-accent-container bg-accent-container px-2 py-0.5 rounded-full tabular-nums" data-design-text-token="label-sm">5.0 ★</span>
+          </div>
+          <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">&#34;Delivered to Engineering LT 1 in 15 mins, still hot. Paystack checkout was smooth.&#34;</p>
+        </article>
+
+        <article class="bg-surface-card border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-title text-title-md text-on-surface" data-design-text-token="title-md">Blessing A. • Agric Econ. 200L</span>
+            <span class="font-label text-label-sm text-on-accent-container bg-accent-container px-2 py-0.5 rounded-full tabular-nums" data-design-text-token="label-sm">4.9 ★</span>
+          </div>
+          <p class="font-body text-body-sm text-text-secondary" data-design-text-token="body-sm">&#34;Always neat packaging and fast response on campus.&#34;</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation (Shared Shell) -->
+  <nav aria-label="Mobile bottom navigation" class="uk-bottom-nav md:hidden">
+    <div class="grid grid-cols-4">
+      <a href="../marketplace/Marketplace.html" class="uk-bottom-nav-item text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">storefront</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Market</span>
+      </a>
+      <a href="../lost-and-found/LostAndFound.html" class="uk-bottom-nav-item text-text-secondary hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">find_in_page</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Lost &amp; Found</span>
+      </a>
+      <a href="../post-item/PostItem.html" class="uk-bottom-nav-item text-text-secondary hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">add_box</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Post</span>
+      </a>
+      <a href="../profile/Profile.html" class="uk-bottom-nav-item text-text-secondary hover:text-primary">
+        <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Profile</span>
+      </a>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const badge = document.getElementById('store-cart-badge');
+      let count = 2;
+      document.querySelectorAll('.uk-add-cart-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          count++;
+          badge.textContent = String(count);
+          const label = btn.querySelector('span[data-design-text-token]');
+          label.textContent = 'Added to Cart ✓';
+          setTimeout(function () {
+            label.textContent = 'Add to Cart';
+          }, 1200);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
